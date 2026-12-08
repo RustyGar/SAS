@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-08T04:19:02.236333Z",
+  "_captured_run_id": "r_e669ef15bf57421dbfe183437417d58f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC SORT data=WORK.CERTSDCEDAR21",
+    "NOTE: There were 36 observations read from the data set WORK.CERTSDCEDAR21.",
+    "NOTE: PROC SORT statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

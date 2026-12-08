@@ -1,0 +1,276 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          options nodate;
+4
+5          OPTIONS LINESIZE=80 PAGESIZE=60 NODATE;
+NOTE: Option LINESIZE changed to 80.
+NOTE: Option PAGESIZE changed to 60.
+6          DATA DATAWW2021;
+7          LENGTH ENAME $ 30;
+8          INFILE DATALINES;
+9          INPUT YEAR REGION $ LOC $ PLOT REP ENT ENAME $ WGT MOIST TEST YIELD PROT SORTN;
+10         /*DROP SORTN;*/
+11         IF ENAME="TAM304M" THEN ENAME="TAM304";
+12         IF ENAME="TAM304_750K" THEN ENAME="TAM304";
+13         IF ENAME="WB4303_750K" THEN ENAME="WB4303";
+14         DATALINES;
+69         ;
+NOTE: DATA WORK.DATAWW2021
+
+NOTE: Processing inline DATALINES (54 lines)
+
+NOTE: The data set WORK.DATAWW2021 has 54 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70         PROC SORT; BY YEAR REGION LOC REP ENAME;
+71         RUN;
+NOTE: PROC SORT data=WORK.DATAWW2021
+
+NOTE: There were 54 observations read from the data set WORK.DATAWW2021.
+NOTE: The data set WORK.DATAWW2021 has 54 observations and 13 variables.
+NOTE: PROC SORT statement used.
+72         /*PROC PRINT DATA=DATAWW2021;
+73         RUN;*/
+74
+75
+76         ***************************;
+77         ***************************;
+78         ** COMBINED ANALYSES WITHIN A LOCATION ACROSS YEARS - BLACKLANDS - PROSPER (PRO) - **;
+79         DATA COMBPRO21;
+80         SET DATAWW2021;
+81         IF YEAR<2017 THEN DELETE;
+82         IF (REGION="BL") AND (LOC="PRO") THEN OUTPUT COMBPRO21;
+83         PROC SORT; BY YEAR ENAME;
+NOTE: DATA WORK.COMBPRO21
+
+
+NOTE: There were 54 observations read from the data set WORK.DATAWW2021.
+NOTE: The data set WORK.COMBPRO21 has 54 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84         /*PROC PRINT DATA=COMBPRO21;
+85         RUN;*/
+86
+87         *PRO2YR;
+88         DATA PRO212YR;
+NOTE: PROC SORT data=WORK.COMBPRO21
+
+NOTE: There were 54 observations read from the data set WORK.COMBPRO21.
+NOTE: The data set WORK.COMBPRO21 has 54 observations and 13 variables.
+NOTE: PROC SORT statement used.
+89         SET COMBPRO21;
+90         WHERE YEAR IN(2022,2021);
+91         RUN;
+NOTE: DATA WORK.PRO212YR
+
+
+NOTE: There were 36 observations read from the data set WORK.COMBPRO21.
+      WHERE YEAR in (2022, 2021);
+NOTE: The data set WORK.PRO212YR has 36 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+92         /*PROC PRINT DATA=PRO212YR;
+93         RUN;*/
+94         PROC FREQ DATA=PRO212YR NOPRINT;
+95         TABLES ENAME*YEAR / NOROW NOCOL NOPERCENT OUT=PRO2YR;
+96         RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO2YR has 8 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+97         PROC FREQ DATA=PRO2YR NOPRINT;
+98         TABLE ENAME/OUT=PRO2YRA(WHERE=(COUNT>1));
+99         RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO2YRA has 4 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+100        /*PROC PRINT;
+101        RUN;*/
+102        PROC SORT DATA=PRO212YR; BY ENAME;
+103        RUN;
+NOTE: PROC SORT data=WORK.PRO212YR
+
+NOTE: There were 36 observations read from the data set WORK.PRO212YR.
+NOTE: The data set WORK.PRO212YR has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+104        DATA PRO212YRB; PERIOD=2;
+105        MERGE PRO212YR PRO2YRA(IN=KEEP); BY ENAME;
+106        IF KEEP; DROP COUNT PERCENT;
+107        RUN;
+NOTE: DATA WORK.PRO212YRB
+
+
+NOTE: There were 36 observations read from the data set WORK.PRO212YR.
+NOTE: There were 4 observations read from the data set WORK.PRO2YRA.
+NOTE: The data set WORK.PRO212YRB has 36 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108        /*PROC PRINT DATA=PRO212YRB;
+109        RUN;*/
+110
+111        ***************;
+112        *PRO3YR;
+113        DATA PRO213YR;
+114        SET COMBPRO21;
+115        WHERE YEAR IN(2022,2021,2019);
+116        RUN;
+NOTE: DATA WORK.PRO213YR
+
+
+NOTE: There were 54 observations read from the data set WORK.COMBPRO21.
+      WHERE YEAR in (2022, 2021, 2019);
+NOTE: The data set WORK.PRO213YR has 54 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+117        /*PROC PRINT DATA=PRO213YR;
+118        RUN;*/
+119        PROC FREQ DATA=PRO213YR NOPRINT;
+120        TABLES ENAME*YEAR / NOROW NOCOL NOPERCENT OUT=PRO3YR;
+121        RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO3YR has 12 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+122        PROC FREQ DATA=PRO3YR NOPRINT;
+123        TABLE ENAME/OUT=PRO3YRA(WHERE=(COUNT=3));
+124        RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO3YRA has 4 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+125        /*PROC PRINT;
+126        RUN;*/
+127        PROC SORT DATA=PRO213YR; BY ENAME;
+128        RUN;
+NOTE: PROC SORT data=WORK.PRO213YR
+
+NOTE: There were 54 observations read from the data set WORK.PRO213YR.
+NOTE: The data set WORK.PRO213YR has 54 observations and 13 variables.
+NOTE: PROC SORT statement used.
+129        DATA PRO213YRB; PERIOD=3;
+130        MERGE PRO213YR PRO3YRA(IN=KEEP); BY ENAME;
+131        IF KEEP; DROP COUNT PERCENT;
+132        RUN;
+NOTE: DATA WORK.PRO213YRB
+
+
+NOTE: There were 54 observations read from the data set WORK.PRO213YR.
+NOTE: There were 4 observations read from the data set WORK.PRO3YRA.
+NOTE: The data set WORK.PRO213YRB has 54 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+133        /*PROC PRINT DATA=PRO213YRB;
+134        RUN;*/
+135
+136        ***************;
+137        *PRO4YR;
+138        DATA PRO214YR;
+139        SET COMBPRO21;
+140        WHERE YEAR IN(2022,2021,2019,2018);
+141        RUN;
+NOTE: DATA WORK.PRO214YR
+
+
+NOTE: There were 54 observations read from the data set WORK.COMBPRO21.
+      WHERE YEAR in (2022, 2021, 2019, 2018);
+NOTE: The data set WORK.PRO214YR has 54 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+142        /*PROC PRINT DATA=PRO214YR;
+143        RUN;*/
+144        PROC FREQ DATA=PRO214YR NOPRINT;
+145        TABLES ENAME*YEAR / NOROW NOCOL NOPERCENT OUT=PRO4YR;
+146        RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO4YR has 12 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+147        PROC FREQ DATA=PRO4YR NOPRINT;
+148        TABLE ENAME/OUT=PRO4YRA(WHERE=(COUNT=4));
+149        RUN;
+NOTE: PROC FREQ
+NOTE: The data set WORK.PRO4YRA has 0 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+150        /*PROC PRINT;
+151        RUN;*/
+152        PROC SORT DATA=PRO214YR; BY ENAME;
+153        RUN;
+NOTE: PROC SORT data=WORK.PRO214YR
+
+NOTE: There were 54 observations read from the data set WORK.PRO214YR.
+NOTE: The data set WORK.PRO214YR has 54 observations and 13 variables.
+NOTE: PROC SORT statement used.
+154        DATA PRO214YRB; PERIOD=4;
+155        MERGE PRO214YR PRO4YRA(IN=KEEP); BY ENAME;
+156        IF KEEP; DROP COUNT PERCENT;
+157        RUN;
+NOTE: DATA WORK.PRO214YRB
+
+
+NOTE: There were 54 observations read from the data set WORK.PRO214YR.
+NOTE: There were 0 observations read from the data set WORK.PRO4YRA.
+NOTE: The data set WORK.PRO214YRB has 0 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+158        /*PROC PRINT DATA=PRO214YRB;
+159        RUN;*/
+160
+161        DATA COMBPRO21;
+162        MERGE PRO212YRB PRO213YRB PRO214YRB; BY PERIOD;
+163        RUN;
+NOTE: DATA WORK.COMBPRO21
+
+
+NOTE: There were 36 observations read from the data set WORK.PRO212YRB.
+NOTE: There were 54 observations read from the data set WORK.PRO213YRB.
+NOTE: There were 0 observations read from the data set WORK.PRO214YRB.
+NOTE: The data set WORK.COMBPRO21 has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164        /*PROC PRINT DATA=COMBPRO21;
+165        RUN;*/
+166
+167        DATA COMBPRO21A;
+168        SET COMBPRO21;
+169        PROC SORT; BY PERIOD YEAR REP ENAME;
+NOTE: DATA WORK.COMBPRO21A
+
+
+NOTE: There were 90 observations read from the data set WORK.COMBPRO21.
+NOTE: The data set WORK.COMBPRO21A has 90 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+170        PROC GLM DATA=COMBPRO21A; BY PERIOD;
+NOTE: PROC SORT data=WORK.COMBPRO21A
+
+NOTE: There were 90 observations read from the data set WORK.COMBPRO21A.
+NOTE: The data set WORK.COMBPRO21A has 90 observations and 14 variables.
+NOTE: PROC SORT statement used.
+171        CLASS YEAR REP ENAME;
+172        MODEL YIELD=YEAR REP(YEAR) ENAME YEAR*ENAME/SS3;
+173        MEANS ENAME/LSD LINES;
+174        LSMEANS ENAME/OUT=PRO21YEARS;
+175        PROC PRINT DATA=PRO21YEARS;
+NOTE: PROC GLM data=WORK.COMBPRO21A
+
+NOTE: PROC GLM data=WORK.COMBPRO21A
+
+NOTE: PROC GLM statement used.
+NOTE: PROC GLM data=WORK.COMBPRO21A
+
+NOTE: PROC GLM statement used.
+176        RUN;
+NOTE: PROC PRINT data=WORK.PRO21YEARS
+
+
+NOTE: There were 8 observations read from the data set WORK.PRO21YEARS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

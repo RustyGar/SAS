@@ -1,0 +1,25 @@
+                                                   The Jenner System                                                   1
+
+                                                   The CORR Procedure
+
+                                           2  Variables:  Yield_14_ CC220419
+
+
+                                                   Simple Statistics
+
+                    Variable          N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                    Yield_14_        12    40.09167     3.96953   481.10000    33.40000    46.30000
+                    CC220419         12    63.18333     4.45724   758.20000    55.70000    70.10000
+
+
+                                        Pearson Correlation Coefficients, N = 12
+                                              Prob > |r| under H0: Rho=0
+
+                                                       Yield_14_      CC220419
+
+                                         Yield_14_       1.00000       0.99776
+                                                                        <.0001
+
+                                         CC220419        0.99776       1.00000
+                                                          <.0001

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prosper_winter_wheat_years",
+  "source_file": "PROsrww.sas",
+  "source_blob_sha": "a0109623bc43120497475e63a4100d853cd4913a",
+  "source_commit": "35be3e396e1fd8c23dbe4aa8a37ac64ad116a6e8",
+  "notes": "PROC GLM across year combinations; INFILE replaced by inline mock datalines (3 years x 3 reps x 6 entries)"
+}

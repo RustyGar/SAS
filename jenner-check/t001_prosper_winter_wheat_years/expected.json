@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-08T04:18:58.664352Z",
+  "_captured_run_id": "r_5612a855eef8494ebeda8c019d83926a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC SORT data=WORK.DATAWW2021",
+    "NOTE: There were 54 observations read from the data set WORK.DATAWW2021.",
+    "NOTE: PROC SORT statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,152 @@
+                               The Jenner System                               1
+
+
+---------------------------------- PERIOD=2 ----------------------------------
+                               The GLM Procedure
+                            Class Level Information              
+
+              Class       Levels  Values                         
+              --------  --------  -------------------------------
+              YEAR             2  2021 2022                      
+              REP              3  1 2 3                          
+              ENAME            4  LCS_Chrome TAM113 TAM304 WB4303
+
+                     Number of Observations Read        36
+                     Number of Observations Used        36
+
+                               The GLM Procedure
+                           Dependent Variable: YIELD                         
+
+   Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+   ---------------  --------  --------------  -----------  --------  --------
+   Model                  11     1408.354444   128.032222      1.50    0.1955
+   Error                  24     2047.987778    85.332824                    
+   Corrected Total        35     3456.342222                                 
+
+                   R-Square  Coeff Var  Root MSE  YIELD Mean
+                   --------  ---------  --------  ----------
+                   0.407470   15.32501  9.237577    60.27778
+
+       Source            DF  Type III SS  Mean Square   F Value    Pr > F
+       ----------  --------  -----------  -----------  --------  --------
+       YEAR               1    30.160556    30.160556      0.35    0.5577
+       REP(YEAR)          4  1253.328889   313.332222      3.67    0.0180
+       ENAME              3    31.143889    10.381296      0.12    0.9464
+       YEAR*ENAME         3   100.841667    33.613889      0.39    0.7585
+
+                            Means for Effect: ENAME         
+
+                    Level           Mean   Std Dev         N
+                    ----------  --------  --------  --------
+                    LCS_Chrome  60.86667  11.72564         6
+                    TAM113      61.96667  11.70464         6
+                    TAM304      60.12500   9.07325        12
+                    WB4303      59.29167  10.21224        12
+
+                            t Tests (LSD) for YIELD      
+
+                                   
+                      ------------------------  ---------
+                      Alpha                          0.05
+                      Error Degrees of Freedom         24
+                      Error Mean Square         85.332824
+                      Critical Value of t         2.06390
+
+                              Least Squares Means  
+
+                                              YIELD
+                             ENAME           LSMEAN
+                             ----------  ----------
+                             LCS_Chrome  60.8666667
+                               The Jenner System                               2
+
+                               The GLM Procedure
+
+                              Least Squares Means  
+
+                                              YIELD
+                             ENAME           LSMEAN
+                             ----------  ----------
+                             TAM113      61.9666667
+                             TAM304      60.1250000
+                             WB4303      59.2916667
+
+
+---------------------------------- PERIOD=3 ----------------------------------
+                               The GLM Procedure
+                            Class Level Information              
+
+              Class       Levels  Values                         
+              --------  --------  -------------------------------
+              YEAR             3  2019 2021 2022                 
+              REP              3  1 2 3                          
+              ENAME            4  LCS_Chrome TAM113 TAM304 WB4303
+
+                     Number of Observations Read        54
+                     Number of Observations Used        54
+
+                               The GLM Procedure
+                           Dependent Variable: YIELD                         
+
+   Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+   ---------------  --------  --------------  -----------  --------  --------
+   Model                  17     2378.207593   139.894564      1.97    0.0429
+   Error                  36     2554.144444    70.948457                    
+   Corrected Total        53     4932.352037                                 
+
+                   R-Square  Coeff Var  Root MSE  YIELD Mean
+                   --------  ---------  --------  ----------
+                   0.482165   13.86348  8.423091    60.75741
+
+       Source            DF  Type III SS  Mean Square   F Value    Pr > F
+       ----------  --------  -----------  -----------  --------  --------
+       YEAR               2    48.302963    24.151481      0.34    0.7137
+       REP(YEAR)          6  1942.492222   323.748704      4.56    0.0015
+       ENAME              3   156.082037    52.027346      0.73    0.5390
+       YEAR*ENAME         6   231.748519    38.624753      0.54    0.7709
+
+                            Means for Effect: ENAME         
+
+                    Level           Mean   Std Dev         N
+                    ----------  --------  --------  --------
+                    LCS_Chrome  59.85556  11.96318         9
+                    TAM113      63.57778   9.83295         9
+                    TAM304      61.66111   9.18804        18
+                    WB4303      58.89444   9.14809        18
+
+                               The Jenner System                               3
+
+                               The GLM Procedure
+
+                            t Tests (LSD) for YIELD      
+
+                                   
+                      ------------------------  ---------
+                      Alpha                          0.05
+                      Error Degrees of Freedom         36
+                      Error Mean Square         70.948457
+                      Critical Value of t         2.02809
+
+                              Least Squares Means  
+
+                                              YIELD
+                             ENAME           LSMEAN
+                             ----------  ----------
+                             LCS_Chrome  59.8555556
+                             TAM113      63.5777778
+                             TAM304      61.6611111
+                             WB4303      58.8944444
+
+                               The Jenner System                               4
+
+          Obs    PERIOD    _NAME_    ENAME          LSMEAN     STDERR
+
+           1        2      YIELD     LCS_Chrome    60.8667    3.77122
+           2        2      YIELD     TAM113        61.9667    3.77122
+           3        2      YIELD     TAM304        60.1250    2.66666
+           4        2      YIELD     WB4303        59.2917    2.66666
+           5        3      YIELD     LCS_Chrome    59.8556    2.80770
+           6        3      YIELD     TAM113        63.5778    2.80770
+           7        3      YIELD     TAM304        61.6611    1.98534
+           8        3      YIELD     WB4303        58.8944    1.98534
+

@@ -1,0 +1,447 @@
+                                                   The Jenner System                                                   1
+
+
+------------------------------------------------------- LOC=CS -------------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              REP              3  1 2 3   
+                                              SDTRT            3  T1 T2 T3
+                                              SDRATE           2  10 20   
+
+                                         Number of Observations Read        18
+                                         Number of Observations Used        18
+
+                                                   The GLM Procedure
+                                               Dependent Variable: YIELD                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11     30305.14753   2755.01341      0.92    0.5745
+                       Error                   6     18010.40994   3001.73499                    
+                       Corrected Total        17     48315.55747                                 
+
+                                       R-Square  Coeff Var  Root MSE  YIELD Mean
+                                       --------  ---------  --------  ----------
+                                       0.627234   17.54898  54.78809    312.2009
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2    306.01992    153.00996      0.05    0.9507
+                          REP(SDTRT)           6  25070.09889   4178.34982      1.39    0.3491
+                          SDRATE               1    346.38348    346.38348      0.12    0.7457
+                          SDTRT*SDRATE         2   4582.64524   2291.32262      0.76    0.5066
+
+                                                   The GLM Procedure
+                                                Dependent Variable: TEST                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11     35.33000000   3.21181818      1.01    0.5212
+                       Error                   6     19.01000000   3.16833333                    
+                       Corrected Total        17     54.34000000                                 
+
+                                        R-Square  Coeff Var  Root MSE  TEST Mean
+                                        --------  ---------  --------  ---------
+                                        0.650166   3.020330  1.779981   58.93333
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2  10.16333333   5.08166667      1.60    0.2767
+                          REP(SDTRT)           6  20.53666667   3.42277778      1.08    0.4638
+                          SDRATE               1   1.07555556   1.07555556      0.34    0.5814
+                          SDTRT*SDRATE         2   3.55444444   1.77722222      0.56    0.5980
+
+                                                  Parameter Estimates                         
+
+                         Parameter                Estimate  Standard Error   t Value  Pr > |t|
+                         ------------------  -------------  --------------  --------  --------
+                         Intercept           58.98333333 B      1.45334862     40.58    <.0001
+                         SDTRT T1            -0.51666667 B      2.05534533     -0.25    0.8099
+                         SDTRT T2            -0.01666667 B      2.05534533     -0.01    0.9938
+                         SDTRT T3             0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T1      2.55000000 B      1.77998127      1.43    0.2019
+                         REP(SDTRT) 2 T1      1.65000000 B      1.77998127      0.93    0.3897
+                         REP(SDTRT) 3 T1      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T2      0.65000000 B      1.77998127      0.37    0.7275
+                         REP(SDTRT) 2 T2     -0.15000000 B      1.77998127     -0.08    0.9356
+                         REP(SDTRT) 3 T2      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T3     -3.60000000 B      1.77998127     -2.02    0.0896
+                         REP(SDTRT) 2 T3     -2.15000000 B      1.77998127     -1.21    0.2725
+                         REP(SDTRT) 3 T3      0.00000000 B               .         .         .
+                         SDRATE 10            1.63333333 B      1.45334862      1.12    0.3040
+                         SDRATE 20            0.00000000 B               .         .         .
+                         SDTRT*SDRATE T1 10  -2.16666667 B      2.05534533     -1.05    0.3324
+                         SDTRT*SDRATE T1 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T2 10  -1.26666667 B      2.05534533     -0.62    0.5603
+                         SDTRT*SDRATE T2 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 10   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 20   0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The GLM Procedure
+                                                Dependent Variable: PROT                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11      8.12944444   0.73904040      0.95    0.5552
+                       Error                   6      4.66000000   0.77666667                    
+                       Corrected Total        17     12.78944444                                 
+
+                                        R-Square  Coeff Var  Root MSE  PROT Mean
+                                        --------  ---------  --------  ---------
+                                        0.635637   6.936233  0.881287   12.70556
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2   0.71444444   0.35722222      0.46    0.6519
+                          REP(SDTRT)           6   6.14000000   1.02333333      1.32    0.3731
+                          SDRATE               1   0.09388889   0.09388889      0.12    0.7399
+                          SDTRT*SDRATE         2   1.18111111   0.59055556      0.76    0.5078
+
+                                                  Parameter Estimates                         
+
+                         Parameter                Estimate  Standard Error   t Value  Pr > |t|
+                         ------------------  -------------  --------------  --------  --------
+                         Intercept           12.78333333 B      0.71956777     17.77    <.0001
+                         SDTRT T1             0.23333333 B      1.01762250      0.23    0.8263
+                         SDTRT T2            -0.01666667 B      1.01762250     -0.02    0.9875
+                         SDTRT T3             0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T1     -0.35000000 B      0.88128694     -0.40    0.7050
+                         REP(SDTRT) 2 T1     -1.50000000 B      0.88128694     -1.70    0.1396
+                         REP(SDTRT) 3 T1      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T2     -1.10000000 B      0.88128694     -1.25    0.2585
+                         REP(SDTRT) 2 T2      0.40000000 B      0.88128694      0.45    0.6659
+                         REP(SDTRT) 3 T2      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T3      0.75000000 B      0.88128694      0.85    0.4274
+                         REP(SDTRT) 2 T3      1.10000000 B      0.88128694      1.25    0.2585
+                         REP(SDTRT) 3 T3      0.00000000 B               .         .         .
+                         SDRATE 10           -0.86666667 B      0.71956777     -1.20    0.2738
+                         SDRATE 20            0.00000000 B               .         .         .
+                         SDTRT*SDRATE T1 10   1.03333333 B      1.01762250      1.02    0.3491
+                         SDTRT*SDRATE T1 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T2 10   1.13333333 B      1.01762250      1.11    0.3080
+                         SDTRT*SDRATE T2 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 10   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 20   0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                Means for Effect: SDTRT        
+
+                                        Level          Mean   Std Dev         N
+                                        --------  ---------  --------  --------
+                                        T1        317.91292  50.13055         6
+                                        T2        310.36055  48.11285         6
+                                        T3        308.32931  69.09406         6
+
+                                                t Tests (LSD) for YIELD         
+
+                                         
+                                       ----------------------------  -----------
+                                       Alpha                                0.05
+                                       Error Degrees of Freedom                6
+                                       Error Mean Square             3001.734989
+                                       Critical Value of t               2.44691
+                                       Least Significant Difference      77.4005
+
+                                               Means for Effect: SDRATE        
+
+                                        Level          Mean   Std Dev         N
+                                        --------  ---------  --------  --------
+                                        10        316.58767  39.47149         9
+                                        20        307.81418  66.61943         9
+
+                                                t Tests (LSD) for YIELD         
+
+                                         
+                                       ----------------------------  -----------
+                                       Alpha                                0.05
+                                       Error Degrees of Freedom                6
+                                       Error Mean Square             3001.734989
+                                       Critical Value of t               2.44691
+                                       Least Significant Difference      63.1973
+
+                              Means with the same letter are not significantly different.
+
+                              t Grouping      Mean         N  SDRATE  
+                              ----------  --------  --------  --------
+                              A           316.5877         9  10      
+                              A           307.8142         9  20      
+
+                                                  Least Squares Means 
+
+                                                                 YIELD
+                                                 SDTRT          LSMEAN
+                                                 --------  -----------
+                                                 T1        317.9129228
+                                                 T2        310.3605502
+                                                 T3        308.3293075
+
+                                                  Least Squares Means 
+
+                                                                 YIELD
+                                                 SDRATE         LSMEAN
+                                                 --------  -----------
+                                                 10        316.5876712
+                                                 20        307.8141824
+
+                                                  Least Squares Means      
+
+                                                                      YIELD
+                                            SDTRT     SDRATE         LSMEAN
+                                            --------  --------  -----------
+                                            T1        10        335.9318078
+                                            T1        20        299.8940377
+                                            T2        10        323.5039781
+                                            T2        20        297.2171222
+                                            T3        10        290.3272278
+                                            T3        20        326.3313871
+
+                       Tests of Hypotheses Using the Type III MS for REP(SDTRT) as an Error Term
+
+                       Source          DF  Mean Square   F Value    Pr > F
+                       --------  --------  -----------  --------  --------
+                       SDTRT            2    153.00996      0.04    0.9643
+
+
+------------------------------------------------------ LOC=PRO -------------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              REP              3  1 2 3   
+                                              SDTRT            3  T1 T2 T3
+                                              SDRATE           2  10 20   
+
+                                         Number of Observations Read        18
+                                         Number of Observations Used        18
+
+                                                   The GLM Procedure
+                                               Dependent Variable: YIELD                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11     18347.13091   1667.92099      0.99    0.5342
+                       Error                   6     10114.73114   1685.78852                    
+                       Corrected Total        17     28461.86205                                 
+
+                                       R-Square  Coeff Var  Root MSE  YIELD Mean
+                                       --------  ---------  --------  ----------
+                                       0.644622   13.24372  41.05836    310.0214
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2    922.42900    461.21450      0.27    0.7696
+                          REP(SDTRT)           6  16649.02050   2774.83675      1.65    0.2800
+                          SDRATE               1     30.45494     30.45494      0.02    0.8975
+                          SDTRT*SDRATE         2    745.22646    372.61323      0.22    0.8079
+
+                                                   The GLM Procedure
+                                                Dependent Variable: TEST                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11     25.31277778   2.30116162      0.70    0.7141
+                       Error                   6     19.79000000   3.29833333                    
+                       Corrected Total        17     45.10277778                                 
+
+                                        R-Square  Coeff Var  Root MSE  TEST Mean
+                                        --------  ---------  --------  ---------
+                                        0.561224   3.080219  1.816131   58.96111
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2   3.20444444   1.60222222      0.49    0.6375
+                          REP(SDTRT)           6  18.22333333   3.03722222      0.92    0.5386
+                          SDRATE               1   3.12500000   3.12500000      0.95    0.3680
+                          SDTRT*SDRATE         2   0.76000000   0.38000000      0.12    0.8931
+
+                                                  Parameter Estimates                         
+
+                         Parameter                Estimate  Standard Error   t Value  Pr > |t|
+                         ------------------  -------------  --------------  --------  --------
+                         Intercept           57.26666667 B      1.48286509     38.62    <.0001
+                         SDTRT T1             1.90000000 B      2.09708793      0.91    0.3998
+                         SDTRT T2             2.85000000 B      2.09708793      1.36    0.2230
+                         SDTRT T3             0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T1     -3.05000000 B      1.81613142     -1.68    0.1441
+                         REP(SDTRT) 2 T1     -0.25000000 B      1.81613142     -0.14    0.8950
+                         REP(SDTRT) 3 T1      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T2     -1.35000000 B      1.81613142     -0.74    0.4854
+                         REP(SDTRT) 2 T2     -1.10000000 B      1.81613142     -0.61    0.5669
+                         REP(SDTRT) 3 T2      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T3      0.85000000 B      1.81613142      0.47    0.6563
+                         REP(SDTRT) 2 T3      2.15000000 B      1.81613142      1.18    0.2812
+                         REP(SDTRT) 3 T3      0.00000000 B               .         .         .
+                         SDRATE 10            1.36666667 B      1.48286509      0.92    0.3923
+                         SDRATE 20            0.00000000 B               .         .         .
+                         SDTRT*SDRATE T1 10  -0.60000000 B      2.09708793     -0.29    0.7844
+                         SDTRT*SDRATE T1 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T2 10  -1.00000000 B      2.09708793     -0.48    0.6503
+                         SDTRT*SDRATE T2 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 10   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 20   0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                   The GLM Procedure
+                                                Dependent Variable: PROT                         
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                  11      7.84444444   0.71313131      0.88    0.5973
+                       Error                   6      4.86666667   0.81111111                    
+                       Corrected Total        17     12.71111111                                 
+
+                                        R-Square  Coeff Var  Root MSE  PROT Mean
+                                        --------  ---------  --------  ---------
+                                        0.617133   7.276080  0.900617   12.37778
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          SDTRT                2   1.54111111   0.77055556      0.95    0.4381
+                          REP(SDTRT)           6   5.70000000   0.95000000      1.17    0.4264
+                          SDRATE               1   0.02000000   0.02000000      0.02    0.8804
+                          SDTRT*SDRATE         2   0.58333333   0.29166667      0.36    0.7120
+
+                                                  Parameter Estimates                         
+
+                         Parameter                Estimate  Standard Error   t Value  Pr > |t|
+                         ------------------  -------------  --------------  --------  --------
+                         Intercept           12.21666667 B      0.73535076     16.61    <.0001
+                         SDTRT T1             1.58333333 B      1.03994302      1.52    0.1787
+                         SDTRT T2             0.16666667 B      1.03994302      0.16    0.8779
+                         SDTRT T3             0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T1     -1.50000000 B      0.90061707     -1.67    0.1469
+                         REP(SDTRT) 2 T1     -1.90000000 B      0.90061707     -2.11    0.0794
+                         REP(SDTRT) 3 T1      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T2      0.00000000 B      0.90061707      0.00    1.0000
+                         REP(SDTRT) 2 T2      0.25000000 B      0.90061707      0.28    0.7906
+                         REP(SDTRT) 3 T2      0.00000000 B               .         .         .
+                         REP(SDTRT) 1 T3     -0.80000000 B      0.90061707     -0.89    0.4086
+                         REP(SDTRT) 2 T3      0.45000000 B      0.90061707      0.50    0.6351
+                         REP(SDTRT) 3 T3      0.00000000 B               .         .         .
+                         SDRATE 10           -0.23333333 B      0.73535076     -0.32    0.7618
+                         SDRATE 20            0.00000000 B               .         .         .
+                         SDTRT*SDRATE T1 10  -0.16666667 B      1.03994302     -0.16    0.8779
+                         SDTRT*SDRATE T1 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T2 10   0.66666667 B      1.03994302      0.64    0.5452
+                         SDTRT*SDRATE T2 20   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 10   0.00000000 B               .         .         .
+                         SDTRT*SDRATE T3 20   0.00000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+                                                Means for Effect: SDTRT        
+
+                                        Level          Mean   Std Dev         N
+                                        --------  ---------  --------  --------
+                                        T1        319.65269  44.32063         6
+                                        T2        302.50432  36.54929         6
+                                        T3        307.90720  46.98635         6
+
+                                                t Tests (LSD) for YIELD         
+
+                                         
+                                       ----------------------------  -----------
+                                       Alpha                                0.05
+                                       Error Degrees of Freedom                6
+                                       Error Mean Square             1685.788523
+                                       Critical Value of t               2.44691
+                                       Least Significant Difference      58.0042
+
+                                               Means for Effect: SDRATE        
+
+                                        Level          Mean   Std Dev         N
+                                        --------  ---------  --------  --------
+                                        10        308.72066  45.69560         9
+                                        20        311.32215  38.28627         9
+
+                                                t Tests (LSD) for YIELD         
+
+                                         
+                                       ----------------------------  -----------
+                                       Alpha                                0.05
+                                       Error Degrees of Freedom                6
+                                       Error Mean Square             1685.788523
+                                       Critical Value of t               2.44691
+                                       Least Significant Difference      47.3602
+
+                              Means with the same letter are not significantly different.
+
+                              t Grouping      Mean         N  SDRATE  
+                              ----------  --------  --------  --------
+                              A           311.3222         9  20      
+                              A           308.7207         9  10      
+
+                                                  Least Squares Means 
+
+                                                                 YIELD
+                                                 SDTRT          LSMEAN
+                                                 --------  -----------
+                                                 T1        319.6526943
+                                                 T2        302.5043203
+                                                 T3        307.9071979
+
+                                                  Least Squares Means 
+
+                                                                 YIELD
+                                                 SDRATE         LSMEAN
+                                                 --------  -----------
+                                                 10        308.7206577
+                                                 20        311.3221506
+
+                                                  Least Squares Means      
+
+                                                                      YIELD
+                                            SDTRT     SDRATE         LSMEAN
+                                            --------  --------  -----------
+                                            T1        10        322.5661165
+                                            T1        20        316.7392720
+                                            T2        10        292.1120216
+                                            T2        20        312.8966189
+                                            T3        10        311.4838351
+                                            T3        20        304.3305608
+
+                       Tests of Hypotheses Using the Type III MS for REP(SDTRT) as an Error Term
+
+                       Source          DF  Mean Square   F Value    Pr > F
+                       --------  --------  -----------  --------  --------
+                       SDTRT            2    461.21450      0.17    0.8506
+
+                                                   The Jenner System                                                   2
+
+                             Obs    LOC    _NAME_    SDTRT    SDRATE     LSMEAN     STDERR
+
+                               1    CS     YIELD      T1         .      317.913    22.3671
+                               2    CS     YIELD      T2         .      310.361    22.3671
+                               3    CS     YIELD      T3         .      308.329    22.3671
+                               4    CS     YIELD                10      316.588    18.2627
+                               5    CS     YIELD                20      307.814    18.2627
+                               6    CS     YIELD      T1        10      335.932    31.6319
+                               7    CS     YIELD      T1        20      299.894    31.6319
+                               8    CS     YIELD      T2        10      323.504    31.6319
+                               9    CS     YIELD      T2        20      297.217    31.6319
+                              10    CS     YIELD      T3        10      290.327    31.6319
+                              11    CS     YIELD      T3        20      326.331    31.6319
+                              12    PRO    YIELD      T1         .      319.653    16.7620
+                              13    PRO    YIELD      T2         .      302.504    16.7620
+                              14    PRO    YIELD      T3         .      307.907    16.7620
+                              15    PRO    YIELD                10      308.721    13.6861
+                              16    PRO    YIELD                20      311.322    13.6861
+                              17    PRO    YIELD      T1        10      322.566    23.7051
+                              18    PRO    YIELD      T1        20      316.739    23.7051
+                              19    PRO    YIELD      T2        10      292.112    23.7051
+                              20    PRO    YIELD      T2        20      312.897    23.7051
+                              21    PRO    YIELD      T3        10      311.484    23.7051
+                              22    PRO    YIELD      T3        20      304.331    23.7051
+
