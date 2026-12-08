@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-08T04:18:59.861476Z",
+  "_captured_run_id": "r_b84a2002eb7540d4bc92d3064d1bc023",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC CORR data=WORK.CS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

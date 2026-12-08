@@ -1,0 +1,57 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          options nodate;
+4
+5          DATA CERTSDCEDAR21;
+6          LENGTH SDTRT $ 18;
+7          INPUT LOC $ PLOT REP TRT VARIETY $ SDTRT $ SDRATE FLOWER WEIGHT MOIST TEST PROT PLTSIZE;
+8          YLD=(WEIGHT)*(100-MOIST)/87;
+9          YIELD=(YLD/454)*(43560/PLTSIZE);      ** YIELD LB/AC **;
+10         YIELD=YIELD/60;                       ** YIELD BU/AC **;
+11         DATALINES;
+48         ;
+49         RUN;
+NOTE: DATA WORK.CERTSDCEDAR21
+
+NOTE: Processing inline DATALINES (36 lines)
+
+NOTE: The data set WORK.CERTSDCEDAR21 has 36 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50         PROC SORT; BY LOC REP SDTRT SDRATE;
+51         /*PROC PRINT DATA=CERTSDCEDAR21;
+52         RUN;
+53         PROC UNIVARIATE DATA=CERTSDCEDAR21 NORMAL PLOT; BY LOC;
+54         VAR YIELD TEST PROT;
+55         RUN;*/
+56
+57         PROC GLM; BY LOC;
+NOTE: PROC SORT data=WORK.CERTSDCEDAR21
+
+NOTE: There were 36 observations read from the data set WORK.CERTSDCEDAR21.
+NOTE: The data set WORK.CERTSDCEDAR21 has 36 observations and 15 variables.
+NOTE: PROC SORT statement used.
+58         CLASS REP SDTRT SDRATE;
+59         MODEL YIELD TEST PROT=SDTRT REP(SDTRT) SDRATE SDTRT*SDRATE/SS3;
+60         TEST H=SDTRT E=REP(SDTRT);
+61         MEANS SDTRT SDRATE/LSD;
+62         LSMEANS SDTRT SDRATE SDTRT*SDRATE/OUT=MEANSSDTRT;
+63         PROC PRINT DATA=MEANSSDTRT;
+NOTE: PROC GLM data=WORK.CERTSDCEDAR21
+
+NOTE: PROC GLM data=WORK.CERTSDCEDAR21
+
+NOTE: PROC GLM statement used.
+NOTE: PROC GLM data=WORK.CERTSDCEDAR21
+
+NOTE: PROC GLM statement used.
+64         RUN;
+NOTE: PROC PRINT data=WORK.MEANSSDTRT
+
+
+NOTE: There were 22 observations read from the data set WORK.MEANSSDTRT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

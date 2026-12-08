@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_corr_yield_cc",
+  "source_file": "cor.sas",
+  "source_blob_sha": "0767265cd415a1515c373294550d38c66a234a3f",
+  "source_commit": "35be3e396e1fd8c23dbe4aa8a37ac64ad116a6e8",
+  "notes": "PROC CORR with scatter plots; proc import of a local CSV replaced by an inline mock data step"
+}
